@@ -1,0 +1,101 @@
+{
+  "workflow": {
+    "name": "ResearchFlow",
+    "description": "Multi-agent research system that coordinates web research, summarization, and professional report generation",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Research Topic Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Research Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69a1a6fa826ad862d4515897",
+        "config": {
+          "name": "Research Coordinator",
+          "description": "Coordinates the sequential research pipeline — routes topic to Research Agent, passes structured notes to Summarizer Agent, then routes refined content to Report Agent, and delivers the final aggregated report",
+          "agent_role": "Research Pipeline Coordinator",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "is_manager": true,
+          "managed_agents": [
+            "69a1a6e478bb4ecc77c12e8e",
+            "69a1a6e494f34c9b935dc4a0",
+            "69a1a6e4fcc35a3ce8368672"
+          ]
+        }
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1a6e478bb4ecc77c12e8e",
+        "config": {
+          "name": "Research Agent",
+          "description": "Collects key information, facts, statistics, and structured notes on the given topic using web search. Returns organized research notes with source attribution. Avoids hallucinated facts.",
+          "agent_role": "Expert Web Researcher",
+          "provider": "perplexity",
+          "model": "sonar-pro",
+          "temperature": 0.2,
+          "top_p": 1,
+          "is_sub_agent": true
+        }
+      },
+      {
+        "id": "summarizer_agent",
+        "type": "Agent",
+        "label": "Summarizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1a6e494f34c9b935dc4a0",
+        "config": {
+          "name": "Summarizer Agent",
+          "description": "Refines and organizes the raw research notes into a coherent, logically structured outline with key themes, categorized findings, and prioritized insights",
+          "agent_role": "Research Analyst and Content Organizer",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 1,
+          "is_sub_agent": true
+        }
+      },
+      {
+        "id": "report_agent",
+        "type": "Agent",
+        "label": "Report Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1a6e4fcc35a3ce8368672",
+        "config": {
+          "name": "Report Agent",
+          "description": "Generates a professional, structured report with clear headings, executive summary, detailed sections, and conclusions. Maintains professional tone throughout. Produces downloadable PDF/DOCX.",
+          "agent_role": "Professional Report Writer",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.5,
+          "top_p": 0.95,
+          "file_output": true,
+          "is_sub_agent": true
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Final Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "research_agent" },
+      { "source": "manager_agent", "target": "summarizer_agent" },
+      { "source": "manager_agent", "target": "report_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ]
+  }
+}

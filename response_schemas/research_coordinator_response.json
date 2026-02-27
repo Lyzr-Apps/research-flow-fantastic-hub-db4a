@@ -1,0 +1,60 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "69a1a6fa826ad862d4515897",
+  "description": "Coordinates the sequential research pipeline \u2014 routes topic to Research Agent, passes structured notes to Summarizer Agent, then routes refined content to Report Agent, and delivers the final aggregated report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "title": "string",
+    "executive_summary": "string",
+    "sections": [
+      {
+        "heading": "string",
+        "content": "string",
+        "subsections": [
+          {
+            "subheading": "string",
+            "content": "string"
+          }
+        ]
+      }
+    ],
+    "conclusion": "string",
+    "recommendations": [
+      "string"
+    ],
+    "references": [
+      "string"
+    ],
+    "key_themes": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "title": "sample string",
+    "executive_summary": "sample string",
+    "sections": [
+      {
+        "heading": "sample string",
+        "content": "sample string",
+        "subsections": [
+          {
+            "subheading": "sample string",
+            "content": "sample string"
+          }
+        ]
+      }
+    ],
+    "conclusion": "sample string",
+    "recommendations": [
+      "sample string"
+    ],
+    "references": [
+      "sample string"
+    ],
+    "key_themes": [
+      "sample string"
+    ]
+  }
+}

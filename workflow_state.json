@@ -1,0 +1,41 @@
+{
+  "agents": {
+    "Research Coordinator": {
+      "agent_id": "69a1a6fa826ad862d4515897",
+      "is_manager": true,
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69a1a6e478bb4ecc77c12e8e",
+        "69a1a6e494f34c9b935dc4a0",
+        "69a1a6e4fcc35a3ce8368672"
+      ]
+    },
+    "Research Agent": {
+      "agent_id": "69a1a6e478bb4ecc77c12e8e",
+      "is_sub_agent": true,
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "Summarizer Agent": {
+      "agent_id": "69a1a6e494f34c9b935dc4a0",
+      "is_sub_agent": true,
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "Report Agent": {
+      "agent_id": "69a1a6e4fcc35a3ce8368672",
+      "is_sub_agent": true,
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "file_output": true
+    }
+  },
+  "manager_agent_id": "69a1a6fa826ad862d4515897",
+  "response_schemas": {
+    "Research Agent": "response_schemas/research_agent_response.json",
+    "Summarizer Agent": "response_schemas/summarizer_agent_response.json",
+    "Report Agent": "response_schemas/report_agent_response.json",
+    "Research Coordinator": "response_schemas/research_coordinator_response.json"
+  }
+}
